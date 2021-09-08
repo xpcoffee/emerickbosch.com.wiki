@@ -5,7 +5,7 @@ This page is to hold data that I want to turn into new pages.
 
 A growing list of my quick takeaways from consuming information out there.
 
-### Thinking clearly about software design
+### Thinking clearly about software design - "Venks" Venkataramanan Subramanian
 
 https://www.youtube.com/watch?v=tUcbxodJOJ0
 
