@@ -34,3 +34,10 @@ This could be one of many issues.
 ### Why is the certificate in us-east-1 when the rest of the site in in us-east-2?
 
 This is necessary in order to distribute the certificate to all edge-locations using CloudFront. See also https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html#https-requirements-aws-region
+
+
+### Failure running dev server on windows `cannot find module /artifacts/index.win32-x64-msvc.node`
+
+Need Microsoft VC++ tools https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+> from https://github.com/parcel-bundler/parcel/issues/7104#issuecomment-967260755
