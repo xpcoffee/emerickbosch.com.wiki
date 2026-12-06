@@ -20,7 +20,7 @@ Note: these are only valid for the emerickbosch.com stack. If you are not one if
 ### Umami Cloud (visitor analytics)
 
 * Free Hobby plan: 100k events/month, 1 site, 6 months of history. Cookieless.
-* The script is added by `src/app/components/Analytics.tsx` (rendered from `src/app/layout.tsx`). It only counts visits on `emerickbosch.com`.
+* The script is added by `src/app/Analytics.tsx` (rendered from `src/app/layout.tsx`). It only counts visits on `emerickbosch.com`.
 * Outbound link clicks show up as the `outbound-link-click` event, with the URL as event data.
 * If Umami goes away or the plan limits change, remove `<Analytics />` from the root layout; nothing else depends on it.
 
