@@ -12,6 +12,25 @@ Note: these are only valid for the emerickbosch.com stack. If you are not one if
 * [Certificate](https://console.aws.amazon.com/acm/home?region=us-east-1#/)
 * [Hosted zone](https://console.aws.amazon.com/route53/v2/hostedzones#ListRecordSets/Z06103843BD1D5GETE7HY)
 * [Domain](https://console.aws.amazon.com/route53/home#DomainDetail:emerickbosch.com)
+* [Firewall (WAF web ACL)](https://us-east-1.console.aws.amazon.com/wafv2/homev2/web-acl/emerickbosch-com-free-plan/f173dd8e-e4ef-4ed9-8407-2a61f2d60864/overview?region=global)
+* [Umami analytics dashboard](https://cloud.umami.is) - website id `dfd66547-b1f8-447e-8108-66b70f4126a0`
+
+## Third-party services
+
+### Umami Cloud (visitor analytics)
+
+* Free Hobby plan: 100k events/month, 1 site, 6 months of history. Cookieless.
+* The script is added by `src/app/components/Analytics.tsx` (rendered from `src/app/layout.tsx`). It only counts visits on `emerickbosch.com`.
+* Outbound link clicks show up as the `outbound-link-click` event, with the URL as event data.
+* If Umami goes away or the plan limits change, remove `<Analytics />` from the root layout; nothing else depends on it.
+
+## CloudFront pricing plan and firewall
+
+* Distribution `E39D7N4LGIHOR2` is on the CloudFront flat-rate **Free** plan (since 2026-12-05): $0/month, no overage charges, 1M requests and 100 GB a month.
+* The plan requires the WAF web ACL `emerickbosch-com-free-plan` to stay attached. Its rule `rate-limit-300-per-5min-per-ip` blocks any IP sending more than 300 requests in 5 minutes. Blocked requests don't count toward the allowance.
+* CloudFront access logging to S3 is **off**, because the Free plan doesn't allow it. Older logs (2021 to 2026-12-05) are still in the `emerickbosch.com-cloudfront-logs` bucket. The Pro plan ($15/month) brings access logs back via CloudWatch Logs.
+* Traffic overview: CloudFront console > Reports and analytics, and the firewall's dashboard.
+* Managing the plan from the CLI (`aws pricing-plan-manager ...`) needs a recent AWS CLI.
 
 ## Infrastructure
 
